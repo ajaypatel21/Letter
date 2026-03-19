@@ -5,292 +5,263 @@
 <title>For You ❤️</title>
 
 <style>
-
-body{
-margin:0;
-font-family:'Segoe UI';
-background:linear-gradient(270deg,#ff9a9e,#fad0c4,#ffd1dc,#ffc3a0);
-background-size:800% 800%;
-animation:romanticBG 18s ease infinite;
-overflow:hidden;
+body {
+  margin: 0;
+  font-family: 'Segoe UI';
+  background: linear-gradient(270deg,#ff9a9e,#fad0c4,#ffd1dc,#ffc3a0);
+  background-size: 800% 800%;
+  animation: romanticBG 18s ease infinite;
+  overflow: hidden;
 }
-.blur-light{
-position:absolute;
-width:400px;
-height:400px;
-background:radial-gradient(circle,rgba(255,120,150,0.35),transparent 70%);
-filter:blur(60px);
-animation:moveLight 20s infinite alternate ease-in-out;
-z-index:0;
+.blur-light {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle,rgba(255,120,150,0.35),transparent 70%);
+  filter: blur(60px);
+  animation: moveLight 20s infinite alternate ease-in-out;
+  z-index: 0;
+}
+.blur-light.two {
+  background: radial-gradient(circle,rgba(255,200,220,0.35),transparent 70%);
+  animation-duration: 25s;
+}
+@keyframes moveLight {
+  0% {transform:translate(-100px,-100px);}
+  100% {transform:translate(300px,200px);}
+}
+@keyframes romanticBG {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
 }
 
-.blur-light.two{
-background:radial-gradient(circle,rgba(255,200,220,0.35),transparent 70%);
-animation-duration:25s;
-}
-
-@keyframes moveLight{
-0%{transform:translate(-100px,-100px);}
-100%{transform:translate(300px,200px);}
-}
-
-/* animated gradient */
-
-@keyframes romanticBG{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
-}
 /* TOGETHER TEXT */
-
-#togetherText{
-position:fixed;
-top:30px;
-left:50%;
-transform:translateX(-50%);
-font-size:28px;
-font-weight:600;
-color:white;
-text-shadow:0 0 10px rgba(255,255,255,0.8),
-0 0 20px rgba(255,100,150,0.9);
-opacity:0;
-transition:opacity 2s ease;
-z-index:50;
-letter-spacing:1px;
+#togetherText {
+  position: fixed;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  font-weight: 600;
+  color: #ff2e63;
+  padding: 10px 28px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 20px rgba(255,100,150,0.6);
+  text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+  opacity: 0;
+  transition: opacity 2s ease, transform 0.4s ease;
+  z-index: 50;
+  letter-spacing: 1px;
 }
-
-#togetherText{
-position:fixed;
-top:25px;
-left:50%;
-transform:translateX(-50%);
-font-size:28px;
-font-weight:600;
-color:#ff2e63;
-
-padding:10px 28px;
-border-radius:30px;
-
-background:rgba(255,255,255,0.25);
-backdrop-filter:blur(12px);
-
-box-shadow:
-0 10px 30px rgba(0,0,0,0.2),
-0 0 20px rgba(255,100,150,0.6);
-
-text-shadow:
-0 2px 8px rgba(255,255,255,0.8);
-
-opacity:0;
-transition:opacity 2s ease, transform 0.4s ease;
-
-z-index:50;
-letter-spacing:1px;
-}
-
-#togetherText.show{
-opacity:1;
-transform:translateX(-50%) scale(1.05);
-animation:glow 2.5s infinite alternate;
-}
-
-/* PHOTO BACKGROUND */
-
-.photo-gallery{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-align-content:center;
-gap:40px;
-padding:60px;
-overflow-y:auto;
-z-index:1;
-}
-
-/* PHOTO CARD */
-
-.photo-card{
-width:170px;
-height:220px;
-border-radius:16px;
-overflow:hidden;
-opacity:0.35;
-transition:0.4s;
-box-shadow:0 15px 30px rgba(0,0,0,0.25);
-}
-
-.photo-card img{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:0.4s;
-filter:blur(3px) brightness(85%);
-}
-
-.photo-card:hover{
-opacity:1;
-transform:scale(1.25);
-z-index:2;
-}
-
-.photo-card:hover img{
-filter:none;
+#togetherText.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.05);
+  animation: glow 2.5s infinite alternate;
 }
 
 /* CENTER AREA */
-
-.center{
-position:absolute;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-z-index:10;
-display:flex;
-flex-direction:column;
-align-items:center;
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /* ENVELOPE */
-
-.envelope{
-width:220px;
-height:140px;
-background:linear-gradient(135deg,#ff4d6d,#ff758f);
-border-radius:12px;
-display:flex;
-align-items:center;
-justify-content:center;
-color:white;
-font-size:20px;
-cursor:pointer;
-box-shadow:0 20px 45px rgba(0,0,0,0.35);
-transition:0.35s;
-letter-spacing:1px;
+.envelope {
+  width: 220px;
+  height: 140px;
+  background: linear-gradient(135deg,#ff4d6d,#ff758f);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+  transition: 0.35s;
+  letter-spacing: 1px;
 }
-
-.envelope:hover{
-transform:scale(1.1);
+.envelope:hover {
+  transform: scale(1.1);
 }
 
 /* LETTER */
-
-#letter{
-display:none;
-background:rgba(255,255,255,0.92);
-backdrop-filter:blur(12px);
-width:460px;
-max-height:70vh;
-overflow-y:auto;
-padding:40px;
-border-radius:20px;
-box-shadow:0 25px 60px rgba(0,0,0,0.35);
-text-align:center;
-animation:fadeIn 1.5s;
+#letter {
+  display: none;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  width: 460px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  text-align: center;
+  animation: fadeIn 1.5s;
 }
-
-#letter h2{
-color:#ff4d6d;
-margin-top:0;
-font-size:28px;
+#letter h2 {
+  color: #ff4d6d;
+  margin-top: 0;
+  font-size: 28px;
 }
-
-#message{
-text-align:left;
-line-height:1.7;
-white-space:pre-line;
-font-size:16px;
-color:#333;
+#message {
+  text-align: left;
+  line-height: 1.7;
+  white-space: pre-line;
+  font-size: 16px;
+  color: #333;
 }
-
-@keyframes fadeIn{
-from{opacity:0; transform:scale(0.8);}
-to{opacity:1; transform:scale(1);}
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity:1; transform: scale(1);}
 }
 
 /* HEARTS */
-
-.heart{
-position:absolute;
-animation:float 6s linear infinite;
-pointer-events:none;
+.heart {
+  position:absolute;
+  animation: float 6s linear infinite;
+  pointer-events:none;
 }
-
-@keyframes float{
-0%{transform:translateY(100vh);}
-100%{transform:translateY(-10vh);}
+@keyframes float {
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
 }
 
 /* PETALS */
-
-.petal{
-position:absolute;
-animation:fall 8s linear infinite;
-pointer-events:none;
+.petal {
+  position:absolute;
+  animation: fall 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes fall {
+  0%{transform:translateY(-10vh) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
 }
 
-@keyframes fall{
-0%{transform:translateY(-10vh) rotate(0deg);}
-100%{transform:translateY(110vh) rotate(360deg);}
+/* STATIC PHOTO GALLERY */
+.photo-gallery {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 40px;
+  padding: 60px;
+  overflow-y: auto;
+  z-index: 1;
+}
+.photo-card {
+  width: 170px;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  opacity: 0.35;
+  transition: 0.4s;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+  filter: blur(3px) brightness(85%);
+}
+.photo-card:hover {
+  opacity: 1;
+  transform: scale(1.25);
+  z-index: 2;
+}
+.photo-card:hover img {
+  filter: none;
+}
+
+/* FALLING PHOTOS */
+.photo-card-fall {
+  position: absolute;
+  top: -300px;
+  z-index: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  animation-name: photoFall;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  filter: blur(2px) brightness(85%);
+}
+.photo-card-fall img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@keyframes photoFall {
+  0% { transform: translateY(-300px) rotate(0deg); opacity:0; }
+  10% { opacity:1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity:0; }
+}
+.photo-card-fall:hover {
+  transform: scale(1.3) rotate(360deg);
+  filter: none;
+  z-index: 10;
 }
 
 /* INTRO SCREEN */
-
-#intro{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1dc);
-display:flex;
-justify-content:center;
-align-items:center;
-z-index:999;
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1dc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
 }
-
-.intro-box{
-background:white;
-padding:40px 60px;
-border-radius:20px;
-text-align:center;
-box-shadow:0 25px 60px rgba(0,0,0,0.3);
-animation:fadeIn 1.2s;
+.intro-box {
+  background: white;
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  animation: fadeIn 1.2s;
 }
-
-.intro-box h2{
-color:#ff4d6d;
-margin-bottom:25px;
+.intro-box h2 {
+  color: #ff4d6d;
+  margin-bottom: 25px;
 }
-
-.intro-box button{
-padding:12px 28px;
-font-size:16px;
-border:none;
-border-radius:10px;
-background:#ff4d6d;
-color:white;
-cursor:pointer;
+.intro-box button {
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
 }
-
 </style>
 
 </head>
 
 <body>
 
-<!-- TOP TEXT -->
- <div class="blur-light"></div>
+<!-- TOP LIGHTS -->
+<div class="blur-light"></div>
 <div class="blur-light two"></div>
-
 <div id="togetherText">Together is the better place ❤️</div>
 
 <!-- INTRO SCREEN -->
-
 <div id="intro">
 <div class="intro-box">
 <h2>Ajay has something to share with you ❤️</h2>
@@ -298,10 +269,19 @@ cursor:pointer;
 </div>
 </div>
 
-<!-- PHOTO BACKGROUND -->
+<!-- CENTER CONTENT -->
+<div class="center">
+<div class="envelope" onclick="openLetter()">💌 Open Letter</div>
+<div id="letter">
+<h2>For You ❤️</h2>
+<p id="message"></p>
+</div>
+</div>
 
+<audio id="song" src="Bairan.mp3"></audio>
+
+<!-- STATIC PHOTO GALLERY -->
 <div class="photo-gallery">
-
 <div class="photo-card"><img src="pic1.jpeg"></div>
 <div class="photo-card"><img src="pic2.jpeg"></div>
 <div class="photo-card"><img src="pic3.jpeg"></div>
@@ -309,43 +289,19 @@ cursor:pointer;
 <div class="photo-card"><img src="pic5.jpeg"></div>
 <div class="photo-card"><img src="pic6.jpeg"></div>
 <div class="photo-card"><img src="pic7.jpeg"></div>
-
 </div>
-
-<!-- CENTER CONTENT -->
-
-<div class="center">
-
-<div class="envelope" onclick="openLetter()">
-💌 Open Letter
-</div>
-
-<div id="letter">
-
-<h2>For You ❤️</h2>
-<p id="message"></p>
-
-</div>
-
-</div>
-
-<audio id="song" src="Bairan.mp3"></audio>
 
 <script>
-
-function openSite(){
-document.getElementById("intro").style.display="none";
-}
+function openSite(){ document.getElementById("intro").style.display="none"; }
 
 /* MESSAGE */
-
+/* MESSAGE */
 const text = `Shambhavi,
 
 Kabhi socha hai… hum dono ne jo paudha lagaya tha, use lagbhag 3 saal ho gaye hain.
 Ab agar us paudhe me thode insects lag gaye ho, thodi si uski leaves kamzor ho gayi ho… to kya hum poora paudha hi kaat dete hain?
 
 Nahi na.
-
 Hum usme insecticides lagate hain, pesticides lagate hain, use paani dete hain, uska dhyaan rakhte hain… aur dheere-dheere usme phir se jaan aa jaati hai.
 
 Shayad meri sabse badi galti ye thi ki maine us paudhe ko kuch time tak paani dena hi band kar diya.
@@ -371,10 +327,6 @@ Shambhavi, mujhe pata hai maine galtiyan ki hain.
 Aur jab mai un baaton ko yaad karta hoon to mujhe khud par hi bura lagta hai. Tum us behaviour ki bilkul haqdaar nahi thi.
 
 Us waqt shayad time bhi accha nahi tha. Sab kuch achanak badal gaya tha. Hamara talktime kam ho gaya, saath me time spend karna kam ho gaya, mera schedule bhi suddenly change ho gaya. Mai naye environment me settle hone me busy ho gaya… aur dheere-dheere hamara connection kamzor padta gaya.
-
-Par sach ye hai ki galti meri bhi thi.
-Mujhe tumse baat karni chahiye thi… maine nahi ki.
-Mujhe tumhe sunna chahiye tha… maine nahi suna.
 
 Ab jab mai peeche mudkar dekhta hoon, to mujhe sab samajh aata hai.
 
@@ -409,61 +361,62 @@ And I truly love you, Shambhavi ❤️
 let i = 0;
 
 function typeWriter(){
-if(i < text.length){
-document.getElementById("message").innerHTML += text.charAt(i);
-i++;
-setTimeout(typeWriter,80);
-}
+  if(i < text.length){
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 30);
+  }
 }
 
 /* OPEN LETTER */
-
 function openLetter(){
-
 document.querySelector(".envelope").style.display="none";
 document.getElementById("letter").style.display="block";
-
 document.getElementById("song").play();
-
 document.getElementById("togetherText").classList.add("show");
-
 typeWriter();
-
 }
 
 /* HEARTS */
-
 setInterval(()=>{
-
 let heart=document.createElement("div");
-
 heart.className="heart";
 heart.innerHTML="❤️";
 heart.style.left=Math.random()*100+"vw";
 heart.style.fontSize=(18+Math.random()*30)+"px";
-
 document.body.appendChild(heart);
-
 setTimeout(()=>heart.remove(),6000);
-
 },600);
 
 /* PETALS */
-
 setInterval(()=>{
-
 let petal=document.createElement("div");
-
 petal.className="petal";
 petal.innerHTML="🌹";
 petal.style.left=Math.random()*100+"vw";
 petal.style.fontSize=(18+Math.random()*25)+"px";
-
 document.body.appendChild(petal);
-
 setTimeout(()=>petal.remove(),8000);
-
 },900);
+
+/* FALLING PHOTOS */
+const photos = ["pic1.jpeg","pic2.jpeg","pic3.jpeg","pic4.jpeg","pic5.jpeg","pic6.jpeg","pic7.jpeg"];
+setInterval(() => {
+  const photo = document.createElement("div");
+  photo.className = "photo-card-fall";
+  const img = document.createElement("img");
+  img.src = photos[Math.floor(Math.random() * photos.length)];
+  photo.appendChild(img);
+
+  photo.style.left = Math.random()*100+"vw"; 
+  const size = 100 + Math.random()*70;
+  photo.style.width = size+"px";
+  photo.style.height = size*1.3+"px";
+  photo.style.animationDuration = 8 + Math.random()*5 +"s";
+
+  document.body.appendChild(photo);
+  setTimeout(()=>photo.remove(),13000);
+},1200);
 
 </script>
 
